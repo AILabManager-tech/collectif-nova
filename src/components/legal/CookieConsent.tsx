@@ -13,6 +13,7 @@ interface ConsentState {
 }
 
 const CONSENT_KEY = "collectif-nova-cookie-consent";
+const CONSENT_CHANGE_EVENT = "cookie-consent-change";
 
 const DEFAULT_CONSENT: ConsentState = {
   essential: true,
@@ -25,20 +26,32 @@ export function useConsent() {
   const [consent, setConsent] = useState<ConsentState | null>(null);
 
   useEffect(() => {
-    const stored = localStorage.getItem(CONSENT_KEY);
-    if (stored) {
+    const readConsent = () => {
+      const stored = localStorage.getItem(CONSENT_KEY);
+      if (!stored) {
+        setConsent(null);
+        return;
+      }
       try {
         setConsent(JSON.parse(stored));
       } catch {
         setConsent(null);
       }
-    }
+    };
+    readConsent();
+    window.addEventListener("storage", readConsent);
+    window.addEventListener(CONSENT_CHANGE_EVENT, readConsent);
+    return () => {
+      window.removeEventListener("storage", readConsent);
+      window.removeEventListener(CONSENT_CHANGE_EVENT, readConsent);
+    };
   }, []);
 
   const saveConsent = useCallback((newConsent: ConsentState) => {
     const withTimestamp = { ...newConsent, timestamp: new Date().toISOString() };
     localStorage.setItem(CONSENT_KEY, JSON.stringify(withTimestamp));
     setConsent(withTimestamp);
+    window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
 
     if (typeof window !== "undefined" && window.gtag) {
       window.gtag("consent", "update", {
@@ -208,7 +221,11 @@ export function CookieConsent() {
 export function CookieSettingsButton() {
   const handleOpen = () => {
     localStorage.removeItem(CONSENT_KEY);
-    window.location.reload();
+    // Retire le consentement analytique en cours, puis rouvre le bandeau sans recharger la page.
+    if (window.gtag) {
+      window.gtag("consent", "update", { analytics_storage: "denied" });
+    }
+    window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
   };
 
   return (
