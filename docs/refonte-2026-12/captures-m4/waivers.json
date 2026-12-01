@@ -1,0 +1,22 @@
+[
+  {
+    "check": "container-edges",
+    "target": "a.nova-evitement",
+    "reason": "lien d'évitement du bandeau Collectif Nova, imposé par la coquille du projet (bandeau commun aux cinq modèles) ; le modèle 4 ne peut pas le déplacer"
+  },
+  {
+    "check": "container-edges",
+    "target": "header.nova-bandeau",
+    "reason": "bandeau d'onglets Collectif Nova, commun aux cinq modèles et fixé en haut par la coquille ; la page du modèle 4 se décale de 44 px autour de lui"
+  },
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "le contrôle remplit le titre à 39 caractères et exige 2 lignes ; à 390 px le vrai titre (32 px, plus grand que les h2 à 30 px) prend 3 lignes et le héros tient quand même dans l'écran (hero-fold passe)"
+  },
+  {
+    "check": "section-gaps",
+    "target": "section.hero.hero--product / section#particule",
+    "reason": "le héros du produit se termine par la photographie au bord de l'écran, comme le kit le prévoit : l'écart ne peut valoir que le haut de page de la section suivante, alors que les autres sections à deux écrans de téléphone laissent plus d'air"
+  }
+]

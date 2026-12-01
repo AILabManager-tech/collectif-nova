@@ -1,0 +1,110 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f97505111.webp",
+   "files": [
+    "photo-f97505111-500.webp",
+    "photo-f97505111-960.webp",
+    "photo-f97505111-1280.webp",
+    "photo-f97505111.webp",
+    "photo-f97505111-780x975.webp"
+   ],
+   "id": "f97505111",
+   "alt": "Green circuit board II (2389301870)",
+   "by": "Peter Shanks from Hobart, Australia",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Green_circuit_board_II_(2389301870).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f63786477-960.webp",
+   "files": [
+    "photo-f63786477-500.webp",
+    "photo-f63786477-960.webp"
+   ],
+   "id": "f63786477",
+   "alt": "Milky way above the mountains",
+   "by": "Vian",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Milky_way_above_the_mountains.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f655329.webp",
+   "files": [
+    "photo-f655329-500.webp",
+    "photo-f655329-960.webp",
+    "photo-f655329.webp"
+   ],
+   "id": "f655329",
+   "alt": "Componentes",
+   "by": "Kae",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Componentes.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f190638329.webp",
+   "files": [
+    "photo-f190638329-500.webp",
+    "photo-f190638329-960.webp",
+    "photo-f190638329.webp"
+   ],
+   "id": "f190638329",
+   "alt": "Precision in Repair, The Art of Electronics Restoration",
+   "by": "Jameswasswa",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Precision_in_Repair,_The_Art_of_Electronics_Restoration.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f64742842.webp",
+   "files": [
+    "photo-f64742842-500.webp",
+    "photo-f64742842-960.webp",
+    "photo-f64742842.webp"
+   ],
+   "id": "f64742842",
+   "alt": "Студент МФТИ на лабораторной работе по физике",
+   "by": "Evgeny Pelevin",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82_%D0%9C%D0%A4%D0%A2%D0%98_%D0%BD%D0%B0_%D0%BB%D0%B0%D0%B1%D0%BE%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B9_%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B5_%D0%BF%D0%BE_%D1%84%D0%B8%D0%B7%D0%B8%D0%BA%D0%B5.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f162787430.webp",
+   "files": [
+    "photo-f162787430-500.webp",
+    "photo-f162787430-960.webp",
+    "photo-f162787430.webp"
+   ],
+   "id": "f162787430",
+   "alt": "Testing AstroPix, A New Gamma-Ray Detector (SVS14809 - ASTEP Chips3)",
+   "by": "NASA's Scientific Visualization Studio - University of Maryland College Park/Jeanette Kazmierczak, eMITS/Sophia Roberts, eMITS/Scott Wiessinger, Dan Violette, NASA/GSFC/Regina Caputo",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Testing_AstroPix,_A_New_Gamma-Ray_Detector_(SVS14809_-_ASTEP_Chips3).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f71263049-960.webp",
+   "files": [
+    "photo-f71263049-500.webp",
+    "photo-f71263049-960.webp"
+   ],
+   "id": "f71263049",
+   "alt": "Circuit Board",
+   "by": "Tobias Hanf",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Circuit_Board_(260854457).jpeg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
