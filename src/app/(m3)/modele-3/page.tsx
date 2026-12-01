@@ -1,3 +1,5 @@
+import { Murmuration } from "@/modeles/m3/Murmuration";
+
 export default function Page() {
-  return <p>Modèle 3 : en construction.</p>;
+  return <Murmuration />;
 }

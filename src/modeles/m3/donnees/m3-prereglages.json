@@ -1,0 +1,25 @@
+{
+  "_note": "Préréglages du simulateur. Poids sans unité ; portée en pixels CSS ; bruit de 0 à 1.",
+  "bornes": {
+    "separation": [0, 2], "alignement": [0, 2], "cohesion": [0, 2], "bruit": [0, 1],
+    "portee": [20, 120], "vitesse": [1, 6], "nombre": [50, 1500]
+  },
+  "depart": { "separation": 1.2, "alignement": 1.0, "cohesion": 0.8, "bruit": 0.10, "portee": 60, "vitesse": 3, "nombre": 400, "voisins": "portee", "bords": "tore", "trainees": false },
+  "especes": [
+    { "id": "etourneaux", "nom": "Étourneaux", "separation": 1.1, "alignement": 1.4, "cohesion": 1.0, "bruit": 0.08, "portee": 70, "vitesse": 4, "nombre": 600, "voisins": "7proches" },
+    { "id": "poissons", "nom": "Poissons", "separation": 0.9, "alignement": 1.6, "cohesion": 1.3, "bruit": 0.05, "portee": 50, "vitesse": 2.5, "nombre": 500, "voisins": "portee" },
+    { "id": "moucherons", "nom": "Moucherons", "separation": 0.6, "alignement": 0.1, "cohesion": 1.2, "bruit": 0.60, "portee": 90, "vitesse": 2, "nombre": 300, "voisins": "portee", "_note": "essaim soudé mais sans direction commune" },
+    { "id": "desordre", "nom": "Désordre", "separation": 0.0, "alignement": 0.0, "cohesion": 0.0, "bruit": 1.0, "portee": 60, "vitesse": 3, "nombre": 400, "voisins": "portee" },
+    { "id": "kilobots", "nom": "Kilobots", "separation": 1.5, "alignement": 0.0, "cohesion": 1.5, "bruit": 0.20, "portee": 30, "vitesse": 1, "nombre": 1024, "voisins": "portee", "_note": "lents, myopes, 1 024 comme dans l'expérience de 2014" }
+  ],
+  "constantes": {
+    "champDeVision_deg": 270, "rayonSeparation": 0.4, "bruitAngleMax_deg": 45,
+    "fuitePredateur_px": 150, "poidsFuite": 3, "vitessePredateur": 1.3, "predateursMax": 3,
+    "tailleGroupeMin": 5, "recalculGroupes_images": 30
+  },
+  "experiences": [
+    { "id": "ordre", "titre": "Fais naître l'ordre", "espece": "desordre", "reussite": { "mesure": "ordre", "auDessusDe": 0.90, "pendant_s": 5 } },
+    { "id": "transition", "titre": "Trace la transition", "modele": "vicsek", "nombre": 600, "paliersBruit": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], "dureePalier_s": 6, "mesureSur_s": 2, "bruitAngleMax_deg": 180 },
+    { "id": "predateur", "titre": "Lâche un prédateur", "espece": "etourneaux", "reussite": { "mesure": "groupes", "auMoins": 3, "pendant_s": 3 } }
+  ]
+}
