@@ -1,0 +1,62 @@
+{
+  "_note": "Modèles réels, mesures INVENTÉES (données d'exemple). Les chiffres d'architecture viennent de mémoire : À VALIDER contre la fiche de chaque modèle (config.json sur Hugging Face) avant mise en ligne. Go = 10^9 octets.",
+  "modeles": [
+    { "id": "phi-3.5-mini", "nom": "Phi-3.5 mini", "parametres_G": 3.82, "couches": 32, "tetesKV": 32, "dimTete": 96, "contexteMax": 131072 },
+    { "id": "mistral-7b", "nom": "Mistral 7B v0.3", "parametres_G": 7.25, "couches": 32, "tetesKV": 8, "dimTete": 128, "contexteMax": 32768 },
+    { "id": "llama-3.1-8b", "nom": "Llama 3.1 8B", "parametres_G": 8.03, "couches": 32, "tetesKV": 8, "dimTete": 128, "contexteMax": 131072 },
+    { "id": "gemma-2-9b", "nom": "Gemma 2 9B", "parametres_G": 9.24, "couches": 42, "tetesKV": 8, "dimTete": 256, "contexteMax": 8192 },
+    { "id": "qwen2.5-14b", "nom": "Qwen2.5 14B", "parametres_G": 14.8, "couches": 48, "tetesKV": 8, "dimTete": 128, "contexteMax": 131072 },
+    { "id": "qwen2.5-32b", "nom": "Qwen2.5 32B", "parametres_G": 32.8, "couches": 64, "tetesKV": 8, "dimTete": 128, "contexteMax": 131072 },
+    { "id": "llama-3.3-70b", "nom": "Llama 3.3 70B", "parametres_G": 70.6, "couches": 80, "tetesKV": 8, "dimTete": 128, "contexteMax": 131072 }
+  ],
+  "quantifications": [
+    { "id": "Q3_K_M", "bitsParPoids": 3.91 },
+    { "id": "Q4_K_M", "bitsParPoids": 4.85 },
+    { "id": "Q5_K_M", "bitsParPoids": 5.69 },
+    { "id": "Q6_K", "bitsParPoids": 6.59 },
+    { "id": "Q8_0", "bitsParPoids": 8.5 },
+    { "id": "F16", "bitsParPoids": 16 }
+  ],
+  "machines": [
+    { "id": "rtx3060", "nom": "RTX 3060 12 Go", "carte_Go": 12, "carteUtile_Go": 11.4, "systemeUtile_Go": 24 },
+    { "id": "rtx4060ti", "nom": "RTX 4060 Ti 16 Go", "carte_Go": 16, "carteUtile_Go": 15.2, "systemeUtile_Go": 24 },
+    { "id": "rtx3090", "nom": "RTX 3090 24 Go", "carte_Go": 24, "carteUtile_Go": 22.8, "systemeUtile_Go": 48 },
+    { "id": "rtx4090", "nom": "RTX 4090 24 Go", "carte_Go": 24, "carteUtile_Go": 22.8, "systemeUtile_Go": 48 },
+    { "id": "2xrtx3090", "nom": "2 × RTX 3090 48 Go", "carte_Go": 48, "carteUtile_Go": 45.6, "systemeUtile_Go": 96 },
+    { "id": "macmini-m4pro", "nom": "Mac mini M4 Pro 48 Go", "carte_Go": 48, "carteUtile_Go": 36, "systemeUtile_Go": 0, "_note": "mémoire unifiée : environ les trois quarts utilisables par le modèle" },
+    { "id": "rpi5", "nom": "Raspberry Pi 5 8 Go", "carte_Go": 0, "carteUtile_Go": 0, "systemeUtile_Go": 6.5, "_note": "processeur seulement" }
+  ],
+  "calcul": {
+    "poids_Go": "parametres_G * bitsParPoids / 8",
+    "cacheKV_Go": "2 * couches * contexte * tetesKV * dimTete * 2 / 1e9",
+    "surcharge_Go": "0.5 + 0.02 * poids_Go",
+    "contextes": [ 2048, 4096, 8192, 16384, 32768, 65536, 131072 ],
+    "temoins": [
+      { "modele": "llama-3.1-8b", "quant": "Q4_K_M", "contexte": 8192, "poids": 4.87, "cache": 1.07, "surcharge": 0.6, "total": 6.54 },
+      { "modele": "qwen2.5-32b", "quant": "Q4_K_M", "contexte": 8192, "poids": 19.88, "cache": 2.15, "surcharge": 0.9, "total": 22.93 },
+      { "modele": "qwen2.5-32b", "quant": "Q4_K_M", "contexte": 4096, "poids": 19.88, "cache": 1.07, "surcharge": 0.9, "total": 21.86 }
+    ]
+  },
+  "mesures": [
+    { "id": 1, "modele": "llama-3.1-8b", "quant": "Q4_K_M", "machine": "rtx3060", "contexte": 8192, "passes": [ 44.1, 45.3, 44.8 ], "premierJeton_ms": 210, "memoire_Go": 6.5, "ilYaJours": 2, "par": "Alexis Roy" },
+    { "id": 2, "modele": "llama-3.1-8b", "quant": "Q4_K_M", "machine": "rtx3090", "contexte": 8192, "passes": [ 108.2, 111, 109.5 ], "premierJeton_ms": 95, "memoire_Go": 6.6, "ilYaJours": 3, "par": "Vincent Lévesque" },
+    { "id": 3, "modele": "llama-3.1-8b", "quant": "Q8_0", "machine": "rtx3090", "contexte": 8192, "passes": [ 84, 86.1, 85.2 ], "premierJeton_ms": 110, "memoire_Go": 10.2, "ilYaJours": 3, "par": "Vincent Lévesque" },
+    { "id": 4, "modele": "llama-3.1-8b", "quant": "Q4_K_M", "machine": "rtx4090", "contexte": 8192, "passes": [ 139.5, 142.3, 141 ], "premierJeton_ms": 70, "memoire_Go": 6.5, "ilYaJours": 6, "par": "Ariane Bélanger" },
+    { "id": 5, "modele": "llama-3.1-8b", "quant": "Q4_K_M", "machine": "macmini-m4pro", "contexte": 8192, "passes": [ 38.9, 40.2, 39.6 ], "premierJeton_ms": 260, "memoire_Go": 6.7, "ilYaJours": 8, "par": "Samuel Girard" },
+    { "id": 6, "modele": "llama-3.1-8b", "quant": "Q4_K_M", "machine": "rpi5", "contexte": 2048, "passes": [ 1.9, 2.1, 2 ], "premierJeton_ms": 4200, "memoire_Go": 5.5, "ilYaJours": 12, "par": "Catherine Ouellet" },
+    { "id": 7, "modele": "phi-3.5-mini", "quant": "Q4_K_M", "machine": "rpi5", "contexte": 2048, "passes": [ 4.6, 4.9, 4.8 ], "premierJeton_ms": 1900, "memoire_Go": 3.6, "ilYaJours": 12, "par": "Catherine Ouellet" },
+    { "id": 8, "modele": "phi-3.5-mini", "quant": "Q8_0", "machine": "rtx3060", "contexte": 4096, "passes": [ 96, 98.4, 97.1 ], "premierJeton_ms": 120, "memoire_Go": 6.3, "ilYaJours": 4, "par": "Alexis Roy" },
+    { "id": 9, "modele": "mistral-7b", "quant": "Q5_K_M", "machine": "rtx3060", "contexte": 8192, "passes": [ 41.2, 42, 41.5 ], "premierJeton_ms": 230, "memoire_Go": 6.9, "ilYaJours": 15, "par": "Alexis Roy" },
+    { "id": 10, "modele": "gemma-2-9b", "quant": "Q4_K_M", "machine": "rtx4060ti", "contexte": 8192, "passes": [ 48.3, 49.9, 49 ], "premierJeton_ms": 190, "memoire_Go": 9, "ilYaJours": 5, "par": "Guillaume Poirier" },
+    { "id": 11, "modele": "gemma-2-9b", "quant": "Q6_K", "machine": "rtx3090", "contexte": 8192, "passes": [ 72.4, 74, 73.3 ], "premierJeton_ms": 130, "memoire_Go": 11, "ilYaJours": 9, "par": "Vincent Lévesque" },
+    { "id": 12, "modele": "qwen2.5-14b", "quant": "Q4_K_M", "machine": "rtx3060", "contexte": 4096, "passes": [ 24.8, 25.6, 25.1 ], "premierJeton_ms": 340, "memoire_Go": 10.6, "ilYaJours": 1, "par": "Alexis Roy" },
+    { "id": 13, "modele": "qwen2.5-14b", "quant": "Q4_K_M", "machine": "rtx4060ti", "contexte": 8192, "passes": [ 31, 32.2, 31.7 ], "premierJeton_ms": 280, "memoire_Go": 11.3, "ilYaJours": 5, "par": "Guillaume Poirier" },
+    { "id": 14, "modele": "qwen2.5-14b", "quant": "Q4_K_M", "machine": "rtx3090", "contexte": 16384, "passes": [ 59.1, 61.4, 60.2 ], "premierJeton_ms": 150, "memoire_Go": 13.1, "ilYaJours": 3, "par": "Vincent Lévesque" },
+    { "id": 15, "modele": "qwen2.5-14b", "quant": "Q6_K", "machine": "macmini-m4pro", "contexte": 8192, "passes": [ 19.2, 19.9, 19.6 ], "premierJeton_ms": 420, "memoire_Go": 14.4, "ilYaJours": 8, "par": "Samuel Girard" },
+    { "id": 16, "modele": "qwen2.5-32b", "quant": "Q4_K_M", "machine": "rtx3090", "contexte": 4096, "passes": [ 29.4, 30.3, 29.9 ], "premierJeton_ms": 260, "memoire_Go": 21.9, "ilYaJours": 2, "par": "Vincent Lévesque" },
+    { "id": 17, "modele": "qwen2.5-32b", "quant": "Q4_K_M", "machine": "rtx4090", "contexte": 4096, "passes": [ 37.8, 38.9, 38.2 ], "premierJeton_ms": 200, "memoire_Go": 22, "ilYaJours": 6, "par": "Ariane Bélanger" },
+    { "id": 18, "modele": "qwen2.5-32b", "quant": "Q4_K_M", "machine": "macmini-m4pro", "contexte": 8192, "passes": [ 10.8, 11.3, 11 ], "premierJeton_ms": 780, "memoire_Go": 22.7, "ilYaJours": 8, "par": "Samuel Girard" },
+    { "id": 19, "modele": "llama-3.3-70b", "quant": "Q4_K_M", "machine": "2xrtx3090", "contexte": 4096, "passes": [ 14.6, 15.2, 14.9 ], "premierJeton_ms": 520, "memoire_Go": 45.5, "ilYaJours": 10, "par": "Vincent Lévesque" },
+    { "id": 20, "modele": "llama-3.3-70b", "quant": "Q3_K_M", "machine": "2xrtx3090", "contexte": 8192, "passes": [ 16.8, 17.5, 17.1 ], "premierJeton_ms": 480, "memoire_Go": 38.5, "ilYaJours": 14, "par": "Samuel Girard" }
+  ]
+}

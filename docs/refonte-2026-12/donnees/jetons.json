@@ -1,0 +1,57 @@
+{
+  "_note": "Source unique des couleurs. Rapports de contraste WCAG mesurés le 2026-12-01 (texte/fond, texte/surface, texte/surélevé ; secondaire/fond, secondaire/surélevé ; bordure/fond, bordure/surface, bordure/surélevé). Seuils : texte >= 7, secondaire >= 4.5, bordure >= 3.",
+  "coquille": {
+    "fond": "#0C0C0D", "surface": "#18181A", "sureleve": "#242427",
+    "bordure": "#707075", "texte": "#EDEDED", "secondaire": "#A6A6AB",
+    "accent": "#FFFFFF", "surAccent": "#0C0C0D",
+    "mesures": { "texte": [16.70, 15.14, 13.22], "secondaire": [8.07, 6.39], "bordure": [3.97, 3.60, 3.14] }
+  },
+  "m1": {
+    "nom": "L'Étoile invitée",
+    "fond": "#17100E", "surface": "#231815", "sureleve": "#30221E",
+    "bordure": "#8A6F64", "texte": "#F3E9DC", "secondaire": "#C4B2A2",
+    "accent": "#FF5A3C", "surAccent": "#17100E",
+    "mesures": { "texte": [15.67, 14.43, 12.74], "secondaire": [9.17, 7.45], "bordure": [4.06, 3.74, 3.30], "accentSurFond": 6.07 },
+    "visionNocturne": {
+      "fond": "#000000", "surface": "#140000", "sureleve": "#1F0000",
+      "bordure": "#C2392D", "texte": "#FF6F61", "secondaire": "#E0483B", "accent": "#FF9C91", "surAccent": "#000000",
+      "mesures": { "texte": [7.70, 7.48, 7.27], "secondaire": [5.16, 4.88], "bordure": [3.92, 3.80, 3.70] }
+    }
+  },
+  "m2": {
+    "nom": "Poste Nova",
+    "fond": "#C9CED3", "surface": "#D8DCE0", "sureleve": "#E7EAED",
+    "bordure": "#5A646E", "texte": "#0F1419", "secondaire": "#38414A",
+    "accent": "#0B4F8A", "surAccent": "#FFFFFF",
+    "mesures": { "texte": [11.68, 13.43, 15.33], "secondaire": [6.55, 8.60], "bordure": [3.81, 4.37, 4.99], "accentSurFond": 5.30 },
+    "alarmes": {
+      "_regle": "Couleur réservée aux alarmes. Le jaune et l'orange contrastent mal avec le gris : toute pastille d'alarme porte un contour #0F1419 de 1 px, une forme propre et son chiffre de priorité (codage redondant, jamais la couleur seule).",
+      "p1": { "couleur": "#B00020", "texte": "#FFFFFF", "forme": "carré", "contraste": 7.33 },
+      "p2": { "couleur": "#FFD400", "texte": "#0F1419", "forme": "triangle", "contraste": 12.93 },
+      "p3": { "couleur": "#E8730C", "texte": "#0F1419", "forme": "losange", "contraste": 6.07 },
+      "diagnostic": { "couleur": "#A3157A", "texte": "#FFFFFF", "forme": "cercle", "contraste": 7.13 }
+    },
+    "etats": { "sousTension": "#0F1419", "horsTension": "#6B747D", "_regle": "sous tension = trait plein 3 px ; hors tension = trait gris 2 px en tirets" }
+  },
+  "m3": {
+    "nom": "Murmuration",
+    "fond": "#050505", "surface": "#131313", "sureleve": "#202020",
+    "bordure": "#6E6E6E", "texte": "#F5F5F0", "secondaire": "#A9A9A1",
+    "accent": "#C6F432", "surAccent": "#050505", "predateur": "#FF3D9A",
+    "mesures": { "texte": [18.64, 16.99, 14.90], "secondaire": [8.62, 6.89], "bordure": [4.00, 3.64, 3.20], "accentSurFond": 15.90, "predateurSurFond": 6.20 }
+  },
+  "m4": {
+    "nom": "Nova-µ",
+    "fond": "#114A37", "surface": "#0C3A2B", "sureleve": "#17593F",
+    "bordure": "#7FC4A6", "texte": "#F6F2E3", "secondaire": "#C5DCCB",
+    "accent": "#EBC65F", "surAccent": "#0C2A1F", "erreur": "#FFB4A8",
+    "mesures": { "texte": [9.10, 11.31, 7.38], "secondaire": [7.03, 5.70], "bordure": [5.03, 6.25, 4.08], "accentSurFond": 6.21, "surAccentSurAccent": 9.35 }
+  },
+  "m5": {
+    "nom": "Étalon",
+    "fond": "#0F3266", "surface": "#0B2852", "sureleve": "#153F7E",
+    "bordure": "#86AEE6", "texte": "#F2F6FF", "secondaire": "#BCD0F0",
+    "accent": "#9BE7FF", "surAccent": "#0A2247", "erreur": "#FFC2B8", "succes": "#B8F5C8",
+    "mesures": { "texte": [11.63, 13.48, 9.49], "secondaire": [8.04, 6.56], "bordure": [5.52, 6.40, 4.51], "accentSurFond": 9.15, "erreurSurFond": 8.19, "succesSurFond": 10.15 }
+  }
+}
