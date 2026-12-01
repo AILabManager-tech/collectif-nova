@@ -1,0 +1,57 @@
+{
+  "_note": "Réseau entièrement inventé. Les réglages sont ceux de l'exemple, pas ceux d'une norme.",
+  "barre": { "repere": "B-25", "tensionNominale_kV": 24.94, "frequenceNominale_Hz": 60 },
+  "operateurs": { "deGarde": "Mathieu Côté", "releve": "Sarah-Ève Lavoie" },
+  "sources": [
+    { "id": "reseau", "nom": "RÉSEAU", "disjoncteur": "52-R", "protections": ["27", "59", "81", "25", "32"], "note": "point de raccordement au réseau principal" },
+    { "id": "pv", "nom": "PV", "disjoncteur": "52-PV", "nominal_kW": 1200, "protections": ["27", "59", "81"], "note": "parc solaire, onduleur suiveur de réseau" },
+    { "id": "hydro", "nom": "HYDRO", "disjoncteur": "52-H", "nominal_kW": 600, "defaut_kW": 450, "protections": ["50/51", "32"], "note": "petite centrale au fil de l'eau" },
+    { "id": "batterie", "nom": "BATTERIE", "disjoncteur": "52-B", "nominal_kW": 1000, "energie_kWh": 2400, "chargeMin_pct": 10, "chargeMax_pct": 95, "statisme_Hz": 0.30, "protections": ["50/51", "27", "59"], "note": "onduleur formeur de réseau en îlot" },
+    { "id": "diesel", "nom": "DIESEL", "disjoncteur": "52-G", "nominal_kW": 800, "delaiDemarrage_s": 30, "protections": ["50/51", "32", "25"], "note": "groupe de secours, à l'arrêt en temps normal" }
+  ],
+  "departs": [
+    { "id": "d1", "nom": "D1 VILLAGE", "disjoncteur": "52-D1", "pointe_kW": 900, "priorite": 2, "protections": ["50/51"] },
+    { "id": "d2", "nom": "D2 RANG NORD", "disjoncteur": "52-D2", "pointe_kW": 350, "priorite": 3, "protections": ["50/51"] },
+    { "id": "d3", "nom": "D3 ZONE ARTISANALE", "disjoncteur": "52-D3", "pointe_kW": 600, "priorite": 3, "protections": ["50/51"], "abonnes": ["Client 1", "Client 2"] },
+    { "id": "d4", "nom": "D4 SERVICES ESSENTIELS", "disjoncteur": "52-D4", "pointe_kW": 250, "priorite": 1, "protections": ["50/51"], "abonnes": ["clinique", "caserne", "station de pompage"] }
+  ],
+  "profilCharge": [0.52, 0.48, 0.46, 0.45, 0.47, 0.55, 0.70, 0.85, 0.88, 0.82, 0.78, 0.77, 0.80, 0.78, 0.76, 0.78, 0.85, 0.95, 1.00, 0.97, 0.90, 0.80, 0.68, 0.58],
+  "reglages": {
+    "delestage": [
+      { "seuil_Hz": 59.3, "priorite": 3, "temporisation_s": 5 },
+      { "seuil_Hz": 58.8, "priorite": 2, "temporisation_s": 5 }
+    ],
+    "synchronisme": { "deltaF_Hz": 0.10, "deltaV_pct": 5.0, "deltaPhi_deg": 10 },
+    "refermetureDepart_Hz": 59.8,
+    "plages": { "frequence_Hz": [59.8, 60.2], "tension_pu": [0.95, 1.05], "batterie_pct": [10, 95] },
+    "delaiCommande_s": 10
+  },
+  "etatInitial": {
+    "heure": "14:20:00", "ensoleillement_pct": 80, "hydro_kW": 450, "batterie_pct": 62,
+    "disjoncteurs": { "52-R": "fermé", "52-PV": "fermé", "52-H": "fermé", "52-B": "fermé", "52-G": "ouvert", "52-D1": "fermé", "52-D2": "fermé", "52-D3": "fermé", "52-D4": "fermé" },
+    "attendu": { "charge_kW": 1596, "pv_kW": 786, "hydro_kW": 450, "batterie_kW": 0, "reseau_kW": 360, "d1_kW": 684, "d2_kW": 266, "d3_kW": 456, "d4_kW": 190, "autonomie": "3 h 28" }
+  },
+  "alarmes": {
+    "perteReseau": { "prio": 1, "appareil": "52-R", "message": "PERTE DU RÉSEAU : ÎLOTAGE NON INTENTIONNEL" },
+    "sousFrequence": { "prio": 1, "appareil": "B-25", "message": "81 SOUS-FRÉQUENCE : DÉLESTAGE {depart}" },
+    "batterieLimite": { "prio": 1, "appareil": "BATTERIE", "message": "CHARGE À LA LIMITE BASSE (10 %)" },
+    "batterieBasse": { "prio": 2, "appareil": "BATTERIE", "message": "CHARGE BASSE (< 20 %)" },
+    "ilotage": { "prio": 2, "appareil": "52-R", "message": "MICRORÉSEAU ÎLOTÉ" },
+    "dieselMarche": { "prio": 3, "appareil": "DIESEL", "message": "GROUPE EN MARCHE" },
+    "ecretage": { "prio": 3, "appareil": "PV", "message": "ÉCRÊTAGE DE LA PRODUCTION" },
+    "departOuvert": { "prio": 3, "appareil": "{disjoncteur}", "message": "DÉPART OUVERT PAR L'OPÉRATEUR" },
+    "donneeFigee": { "prio": "diagnostic", "appareil": "COMPTEUR D2", "message": "COMMUNICATION : DONNÉE FIGÉE" }
+  },
+  "alarmesInitiales": [
+    { "cle": "donneeFigee", "heure": "13:52:10", "etat": "ACQUITTÉE" }
+  ],
+  "journalInitial": [
+    { "heure": "14:02:31", "type": "SYSTÈME", "evenement": "PRISE DE POSTE", "operateur": "Mathieu Côté" },
+    { "heure": "14:00:05", "type": "SYSTÈME", "evenement": "FIN DE POSTE", "operateur": "Sarah-Ève Lavoie" },
+    { "heure": "13:55:40", "type": "ALARME", "evenement": "COMPTEUR D2 : DONNÉE FIGÉE, ACQUITTÉE", "operateur": "Sarah-Ève Lavoie" },
+    { "heure": "11:14:22", "type": "MANŒUVRE", "evenement": "52-G FERMÉ SUR COMMANDE (ESSAI MENSUEL DU GROUPE)", "operateur": "Sarah-Ève Lavoie" },
+    { "heure": "11:44:50", "type": "MANŒUVRE", "evenement": "52-G OUVERT SUR COMMANDE (FIN D'ESSAI)", "operateur": "Sarah-Ève Lavoie" },
+    { "heure": "08:30:12", "type": "SYSTÈME", "evenement": "PV : DÉBUT DE PRODUCTION", "operateur": "" }
+  ],
+  "codesProtection": { "27": "minimum de tension", "59": "maximum de tension", "81": "fréquence", "50/51": "maximum de courant", "25": "contrôle de synchronisme", "32": "retour de puissance" }
+}

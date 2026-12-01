@@ -1,3 +1,5 @@
+import { VueEnsemble } from "@/modeles/m2/VueEnsemble";
+
 export default function Page() {
-  return <p>Modèle 2 : en construction.</p>;
+  return <VueEnsemble />;
 }
