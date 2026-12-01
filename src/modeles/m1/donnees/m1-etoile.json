@@ -1,0 +1,42 @@
+{
+  "_note": "Courbe schématique d'après l'éruption de 1946 de T CrB (montée en heures, chute de 3 magnitudes en une semaine environ, second maximum vers le jour 130). Illustration, pas une série de mesures.",
+  "repos": 10.0,
+  "courbe": [
+    { "jour": -20, "mag": 10.1 }, { "jour": -5, "mag": 10.2 }, { "jour": -1, "mag": 9.8 },
+    { "jour": 0, "mag": 3.0 }, { "jour": 1, "mag": 3.6 }, { "jour": 2, "mag": 4.3 },
+    { "jour": 3, "mag": 5.0 }, { "jour": 4, "mag": 5.6 }, { "jour": 5, "mag": 6.1 },
+    { "jour": 6, "mag": 6.6 }, { "jour": 8, "mag": 7.3 }, { "jour": 10, "mag": 7.9 },
+    { "jour": 15, "mag": 8.8 }, { "jour": 20, "mag": 9.3 }, { "jour": 30, "mag": 9.8 },
+    { "jour": 60, "mag": 10.0 }, { "jour": 100, "mag": 9.2 }, { "jour": 130, "mag": 8.4 },
+    { "jour": 160, "mag": 8.9 }, { "jour": 200, "mag": 9.8 }
+  ],
+  "visibilite": [
+    { "jusqua": 3.5, "phrase": "Visible à l'œil nu, même en ville." },
+    { "jusqua": 6.0, "phrase": "Visible à l'œil nu sous un ciel de campagne." },
+    { "jusqua": 9.0, "phrase": "Visible aux jumelles." },
+    { "jusqua": 99, "phrase": "Visible au télescope seulement." }
+  ],
+  "carte": {
+    "_note": "Positions approchées J2000, de mémoire : À VALIDER contre un catalogue (SIMBAD, Stellarium) avant mise en ligne.",
+    "centre": { "ad_h": 15.67, "dec_deg": 28.0 },
+    "etoiles": [
+      { "nom": "Arcturus", "ad_h": 14.261, "dec_deg": 19.18, "mag": -0.05, "etiquette": true },
+      { "nom": "Izar", "ad_h": 14.750, "dec_deg": 27.07, "mag": 2.4, "etiquette": false },
+      { "nom": "Thêta CrB", "ad_h": 15.549, "dec_deg": 31.36, "mag": 4.1, "etiquette": false, "couronne": 1 },
+      { "nom": "Nusakan", "ad_h": 15.464, "dec_deg": 29.11, "mag": 3.7, "etiquette": false, "couronne": 2 },
+      { "nom": "Alphecca", "ad_h": 15.578, "dec_deg": 26.71, "mag": 2.2, "etiquette": true, "couronne": 3 },
+      { "nom": "Gamma CrB", "ad_h": 15.712, "dec_deg": 26.30, "mag": 3.8, "etiquette": false, "couronne": 4 },
+      { "nom": "Delta CrB", "ad_h": 15.827, "dec_deg": 26.07, "mag": 4.6, "etiquette": false, "couronne": 5 },
+      { "nom": "Epsilon", "ad_h": 15.960, "dec_deg": 26.88, "mag": 4.1, "etiquette": true, "couronne": 6 },
+      { "nom": "Iota CrB", "ad_h": 16.024, "dec_deg": 29.85, "mag": 5.0, "etiquette": false, "couronne": 7 },
+      { "nom": "T CrB", "ad_h": 15.992, "dec_deg": 25.92, "mag": 10.0, "etiquette": true, "nova": true }
+    ],
+    "chemin": ["Grande Ourse (hors carte, flèche depuis le bord nord-ouest)", "Arcturus", "Alphecca", "Epsilon", "T CrB"]
+  },
+  "reperes": { "Alphecca": 2.2, "Epsilon": 4.1 },
+  "carnetExemples": [
+    { "ilYaJours": 2, "heure": "21:40", "vu": "Rien à l'œil nu", "ciel": "Dégagé", "remarque": "Couronne bien visible, pas d'étoile en trop.", "par": "Camille Bergeron" },
+    { "ilYaJours": 5, "heure": "22:15", "vu": "Rien à l'œil nu", "ciel": "Lune gênante", "remarque": "Vérifié aux jumelles : elle est là, très faible.", "par": "Olivier Gauthier" },
+    { "ilYaJours": 9, "heure": "05:05", "vu": "Rien à l'œil nu", "ciel": "Voilé", "remarque": "Observation du matin, avant le travail.", "par": "Noémie Fortin" }
+  ]
+}
