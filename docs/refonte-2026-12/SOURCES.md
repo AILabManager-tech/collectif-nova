@@ -39,7 +39,7 @@ Tout a été consulté le 2026-12-01. "Repris" veut dire : du code, un composant
 | Police | Modèle |
 |---|---|
 | Hanken Grotesk | coquille |
-| Bodoni Moda, Literata | Modèle 1 |
+| Bodoni Moda (Google Fonts), Literata (fichiers dans `src/modeles/m1/fonts/`, OFL) | Modèle 1 |
 | B612, B612 Mono | Modèle 2 |
 | Bricolage Grotesque | Modèle 3 |
 | Sora, Figtree, Martian Mono | Modèle 4 (jumelage "sora" de Taste Skill) |
