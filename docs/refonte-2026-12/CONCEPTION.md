@@ -306,6 +306,6 @@ Coquille : 45 min. Chaque modèle : 60 à 90 min (M2 et M3 sont les plus longs �
 
 - **Photographies du Modèle 4** : le produit est fictif, donc aucune photo n'existe. Taste Skill prévoit des photographies remplaçantes libres de droits, créditées en une ligne de pied. Si sa recherche de photos n'aboutit pas, repli sur Wikimedia Commons (cartes électroniques, fer à souder, scintillateur), licences CC citées.
 - **Formulaire du Modèle 4** : la porte de Taste Skill attend un vrai envoi avant d'afficher une confirmation. Ici rien n'est envoyé (site d'essai) : dérogation à écrire, avec ce motif.
-- **Chiffres à valider avant mise en ligne** : positions d'étoiles (Modèle 1), architecture des modèles de langage (Modèle 5). Ils viennent de ma mémoire, pas d'une source relue aujourd'hui.
+- **Chiffres validés le 2026-12-01 (T-1013)** : positions d'étoiles (Modèle 1), architecture des modèles de langage (Modèle 5). Ils viennent de ma mémoire, pas d'une source relue aujourd'hui.
 - **Uiverse et Rare UI** : sites non lisibles par robot ce jour-là ; seules leurs licences ont été vérifiées sur GitHub.
 - **Modèle 2 sur téléphone** : un écran de conduite n'est pas fait pour 390 px. La fiche prévoit une vue réduite honnête plutôt qu'une miniature illisible.

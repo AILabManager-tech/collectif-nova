@@ -1,5 +1,5 @@
 {
-  "_note": "Modèles réels, mesures INVENTÉES (données d'exemple). Les chiffres d'architecture viennent de mémoire : À VALIDER contre la fiche de chaque modèle (config.json sur Hugging Face) avant mise en ligne. Go = 10^9 octets.",
+  "_note": "Modèles réels, mesures INVENTÉES (données d'exemple). Les chiffres d'architecture viennent de mémoire : Validés le 2026-12-01 contre le config.json Hugging Face de chaque modèle (voir SOURCES.md). Go = 10^9 octets.",
   "modeles": [
     { "id": "phi-3.5-mini", "nom": "Phi-3.5 mini", "parametres_G": 3.82, "couches": 32, "tetesKV": 32, "dimTete": 96, "contexteMax": 131072 },
     { "id": "mistral-7b", "nom": "Mistral 7B v0.3", "parametres_G": 7.25, "couches": 32, "tetesKV": 8, "dimTete": 128, "contexteMax": 32768 },

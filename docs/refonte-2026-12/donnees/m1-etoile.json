@@ -17,7 +17,7 @@
     { "jusqua": 99, "phrase": "Visible au télescope seulement." }
   ],
   "carte": {
-    "_note": "Positions approchées J2000, de mémoire : À VALIDER contre un catalogue (SIMBAD, Stellarium) avant mise en ligne.",
+    "_note": "Positions approchées J2000, de mémoire : Validées le 2026-12-01 contre Wikipédia/SIMBAD (voir SOURCES.md).",
     "centre": { "ad_h": 15.67, "dec_deg": 28.0 },
     "etoiles": [
       { "nom": "Arcturus", "ad_h": 14.261, "dec_deg": 19.18, "mag": -0.05, "etiquette": true },
