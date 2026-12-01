@@ -1,0 +1,5 @@
+/* Modèle 1 : feuille d'entrée. Appartient au constructeur du modèle 1 seulement. */
+html[data-modele="m1"] body {
+  margin: 0;
+  padding-top: var(--nova-bandeau);
+}

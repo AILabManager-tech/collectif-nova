@@ -1,0 +1,5 @@
+/* Modèle 4 : feuille d'entrée. Appartient au constructeur du modèle 4 seulement. */
+html[data-modele="m4"] body {
+  margin: 0;
+  padding-top: var(--nova-bandeau);
+}

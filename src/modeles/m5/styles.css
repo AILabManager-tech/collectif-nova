@@ -1,0 +1,5 @@
+/* Modèle 5 : feuille d'entrée. Appartient au constructeur du modèle 5 seulement. */
+html[data-modele="m5"] body {
+  margin: 0;
+  padding-top: var(--nova-bandeau);
+}

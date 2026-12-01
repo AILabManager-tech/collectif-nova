@@ -1,0 +1,90 @@
+html[data-modele="coquille"] {
+  background: #0c0c0d;
+  color-scheme: dark;
+}
+html[data-modele="coquille"] body {
+  margin: 0;
+  background: #0c0c0d;
+  color: #ededed;
+  font-size: 17px;
+  line-height: 1.6;
+  padding-top: var(--nova-bandeau);
+  min-height: 100dvh;
+}
+html[data-modele="coquille"] ::selection {
+  background: #ededed;
+  color: #0c0c0d;
+}
+html[data-modele="coquille"] main {
+  outline: none;
+}
+.accueil {
+  padding: 64px 8% 96px;
+  max-width: calc(68ch + 16%);
+}
+.accueil h1 {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 1.05;
+  font-weight: 600;
+  margin: 0 0 24px;
+}
+.accueil h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 56px 0 16px;
+}
+.accueil p {
+  margin: 0 0 16px;
+  max-width: 68ch;
+}
+.accueil .chapeau {
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+.liste-modeles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #707075;
+}
+.liste-modeles li {
+  border-bottom: 1px solid #707075;
+}
+.liste-modeles a {
+  display: grid;
+  grid-template-columns: 3rem 1fr 11rem;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 8px;
+  color: #ededed;
+  text-decoration: none;
+}
+.liste-modeles a:hover,
+.liste-modeles a:focus-visible {
+  background: #18181a;
+}
+.liste-modeles a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.liste-modeles .num {
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+.liste-modeles .genre {
+  color: #a6a6ab;
+  font-size: 0.9rem;
+}
+.accueil .pied {
+  margin-top: 64px;
+  color: #a6a6ab;
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) {
+  .liste-modeles a {
+    grid-template-columns: 2rem 1fr;
+  }
+  .liste-modeles .genre {
+    grid-column: 2;
+  }
+}

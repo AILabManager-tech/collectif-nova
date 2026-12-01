@@ -1,0 +1,103 @@
+:root {
+  --nova-bandeau: 44px;
+}
+
+.nova-evitement {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 1001;
+  padding: 10px 14px;
+  background: #ededed;
+  color: #0c0c0d;
+  font: 500 14px/1 system-ui, sans-serif;
+  text-decoration: none;
+}
+.nova-evitement:focus {
+  top: 4px;
+}
+
+.nova-bandeau {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  height: var(--nova-bandeau);
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 8px 0 16px;
+  background: #0c0c0d;
+  color: #ededed;
+  border-bottom: 1px solid #707075;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nova-bandeau a {
+  display: flex;
+  align-items: center;
+  color: #a6a6ab;
+  text-decoration: none;
+}
+.nova-bandeau a:hover {
+  color: #fff;
+}
+.nova-bandeau a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+.nova-bandeau .nova-nom {
+  color: #ededed;
+  font-weight: 600;
+  white-space: pre;
+}
+.nova-bandeau nav {
+  display: flex;
+  align-items: stretch;
+}
+.nova-bandeau ul {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nova-bandeau li {
+  display: flex;
+}
+.nova-bandeau li a {
+  padding: 0 14px;
+  border-bottom: 2px solid transparent;
+  box-sizing: border-box;
+  white-space: pre;
+}
+.nova-bandeau li a[aria-current="page"] {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+.nova-mot {
+  display: none;
+  align-items: center;
+  color: #a6a6ab;
+  padding-right: 4px;
+}
+
+@media (max-width: 559px) {
+  .nova-bandeau {
+    padding: 0 4px 0 12px;
+    gap: 8px;
+  }
+  .nova-nom-long,
+  .nova-long {
+    display: none;
+  }
+  .nova-mot {
+    display: flex;
+  }
+  .nova-bandeau li a {
+    min-width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+}
